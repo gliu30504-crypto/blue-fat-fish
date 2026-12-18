@@ -1,0 +1,69 @@
+name: Attach verified downloads to a draft release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Numeric ID of an existing draft release
+        required: true
+        type: string
+      pages_commit:
+        description: Full commit SHA of the reviewed gh-pages branch
+        required: true
+        type: string
+      checksums_sha256:
+        description: SHA-256 of the reviewed downloads/SHA256SUMS.txt
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: gh-pages
+          persist-credentials: false
+      - name: Verify the public files before attaching them
+        env:
+          SOURCE_SHA: ${{ inputs.pages_commit }}
+          CHECKSUMS_SHA256: ${{ inputs.checksums_sha256 }}
+        working-directory: downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" = "$SOURCE_SHA" ]]
+          [[ "$CHECKSUMS_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ ! -L ../downloads && -f SHA256SUMS.txt && ! -L SHA256SUMS.txt ]]
+          printf '%s  SHA256SUMS.txt\n' "$CHECKSUMS_SHA256" | sha256sum --check -
+          files=(CREDITS.txt blue-fat-fish-practice.zip blue-fat-fish-share.zip blue-fat-fish-site.zip blue-fat-fish-skill.zip blue-fat-fish.html)
+          for f in "${files[@]}"; do
+            [[ -f "$f" && ! -L "$f" ]]
+          done
+          sha256sum "${files[@]}" | diff -u SHA256SUMS.txt -
+          sha256sum --check SHA256SUMS.txt
+      - name: Attach files without publishing or replacing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ inputs.release_id }}
+        working-directory: downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_ID" =~ ^[0-9]+$ ]]
+          release="$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID")"
+          tag="$(jq -er 'select(.draft == true) | .tag_name' <<<"$release")"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          for f in CREDITS.txt blue-fat-fish-practice.zip blue-fat-fish-share.zip blue-fat-fish-site.zip blue-fat-fish-skill.zip blue-fat-fish.html SHA256SUMS.txt; do
+            if jq -e --arg f "$f" '.assets[] | select(.name == $f)' <<<"$release" >/dev/null; then
+              expected="sha256:$(sha256sum "$f" | cut -d' ' -f1)"
+              jq -e --arg f "$f" --arg hash "$expected" '.assets[] | select(.name == $f and .state == "uploaded" and .digest == $hash)' <<<"$release" >/dev/null
+            else
+              gh release upload "$tag" "$f" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
