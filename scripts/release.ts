@@ -18,7 +18,13 @@ const files: Record<string, Uint8Array> = {
   "blue-fat-fish-site.zip": site,
   "CREDITS.txt": disk["CREDITS.txt"],
 };
-for (const f of ["stickers.zip", "art.zip", "overview.png", "chat-proof.png"])
+for (const f of [
+  "stickers.zip",
+  "art.zip",
+  "overview.png",
+  "chat-proof.png",
+  "blue-fat-fish-practice.zip",
+])
   if (disk[f]) files[f] = disk[f];
 if (values.studio) store(pathOf("studio.html"), files["blue-fat-fish.html"]);
 const checks =

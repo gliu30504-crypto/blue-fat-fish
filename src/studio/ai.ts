@@ -13,6 +13,35 @@ let caption: string = recipes.focus.line,
   custom = false;
 let last: Plan | undefined;
 let manualRefs = false;
+// Exercise mode starts only when the visitor asks for the example. Keep the
+// previous plan so selecting their own references cannot inherit fish anatomy.
+const lessonPose = "这是一条圆滚滚的小蓝鱼。用眼神、鱼鳍和尾巴来表现情绪，保持简洁的图标风格。";
+const lessonScene =
+  "圆滚滚的小蓝鱼奋力甩尾，朝右上方冲出一个泡泡圈。两片小鳍贴身收紧，像在赶末班车，保留原图的圆润图标风格。";
+let beforePractice: { activeMood: Mood; caption: string; scene: string; custom: boolean } | undefined;
+const practiced = new Set<string>();
+export function usePractice(ids: string[]) {
+  beforePractice ??= { activeMood, caption, scene, custom };
+  for (const id of ids) practiced.add(id);
+  refs = ids.slice(0, 2);
+  manualRefs = true;
+  custom = true;
+  if (caption === recipes.focus.line && activeMood === "focus" && !scene.trim()) {
+    activeMood = "rush";
+    caption = "马上就到！";
+    scene = lessonScene;
+  }
+}
+function leavePractice() {
+  if (!beforePractice) return;
+  custom = beforePractice.custom;
+  if (scene === lessonScene || scene === lessonPose) scene = beforePractice.scene;
+  if (caption === "马上就到！" && activeMood === "rush") {
+    activeMood = beforePractice.activeMood;
+    caption = beforePractice.caption;
+  }
+  beforePractice = undefined;
+}
 function useIdea(id: Idea) {
   const idea = ideas[id];
   activeMood = idea.mood;
@@ -20,7 +49,12 @@ function useIdea(id: Idea) {
   scene = idea.scene;
   // Only the included trials have a known, reviewed mapping. A person's
   // own reference choice is never silently overridden by an example.
-  if (!manualRefs && !custom && lib.edition === "review" && !allCards().some(isLocal)) {
+  if (
+    !manualRefs &&
+    !custom &&
+    lib.items.every((c) => c.source === "study") &&
+    !allCards().some(isLocal)
+  ) {
     const compatible = idea.roles.map((mood) =>
       lib.items.find((c) => c.source === "study" && c.mood === mood),
     );
@@ -34,6 +68,7 @@ export function primaryRef() {
   return refs[0] ? find(refs[0]) : undefined;
 }
 export function useReferences(ids: string[]) {
+  if (!ids.some((id) => practiced.has(id))) leavePractice();
   refs = [...ids].slice(0, 3);
   manualRefs = true;
 }
@@ -49,7 +84,10 @@ function updateRefs() {
         .join("")
     : '<button class="empty empty-ref" data-do="import-ref">' +
       icon("upload", 24) +
-      "选一张清晰的正面图</button>";
+      "选一张清晰的正面图</button>" +
+      (lib.practice
+        ? `<button class="plain try-example" data-do="try-ai">${icon("magic", 16)}用工房小鱼试一次</button>`
+        : "");
   get("#refnote").textContent = refs.length
     ? "已按顺序选择 " + refs.map((id) => find(id)?.title).join("、")
     : "请先导入 1–3 张有权使用的角色图";
@@ -59,15 +97,22 @@ function updateRefs() {
 }
 export function ai(id?: string) {
   refs = refs.filter((x) => find(x));
+  if (!Array.from(practiced).some((x) => find(x))) {
+    practiced.clear();
+    leavePractice();
+  }
   if (id?.startsWith("@") && isIdea(id.slice(1))) {
     useIdea(id.slice(1) as Idea);
   } else if (id && find(id)) {
-    manualRefs = true;
     const current = find(id)!;
-    refs = [id];
+    useReferences([id]);
+    if (practiced.has(id)) {
+      beforePractice ??= { activeMood, caption, scene, custom };
+      custom = true;
+    }
     activeMood = current.mood === "unsorted" ? "focus" : current.mood;
     caption = recipes[activeMood].line;
-    scene = "";
+    scene = practiced.has(id) ? lessonPose : "";
   } else if (!refs.length) {
     manualRefs = false;
     const choices = allCards().filter((c) => c.kind === "editable" || c.kind === "reference");
@@ -239,7 +284,16 @@ export async function aiAction(action: string, b: HTMLElement) {
       }
       const x = get("#references").scrollLeft,
         y = get("#references").scrollTop;
-      refs = refs.includes(id) ? refs.filter((r) => r !== id) : [...refs, id];
+      const next = refs.includes(id) ? refs.filter((r) => r !== id) : [...refs, id];
+      if (next.length && practiced.has(next[0]) && !beforePractice) {
+        beforePractice = { activeMood, caption, scene, custom };
+        custom = true;
+        if (!scene) scene = lessonPose;
+      } else if (next.length && !practiced.has(next[0])) leavePractice();
+      refs = next;
+      get<HTMLInputElement>("#custom-character").checked = custom;
+      get<HTMLInputElement>("#line").value = caption;
+      get<HTMLTextAreaElement>("#scene").value = scene;
       updateRefs();
       update();
       get("#references").scrollLeft = x;

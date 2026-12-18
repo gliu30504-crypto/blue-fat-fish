@@ -1,10 +1,21 @@
-import { get, all, main, lib, modal, setupDialog, decorateIcons, tap, warn } from "./ui.ts";
+import {
+  get,
+  all,
+  main,
+  lib,
+  modal,
+  setupDialog,
+  decorateIcons,
+  tap,
+  warn,
+  practiceFile,
+} from "./ui.ts";
 import { route, go, view, countFavorites, allCards } from "./state.ts";
 import { gallery, galleryAction, cardAction, navigate } from "./gallery.ts";
 import { editor, editorAction, leaveEditor } from "./editor.ts";
 import { ai, aiAction } from "./ai.ts";
 import { guide, resources, licenses, resourceAction, status } from "./guide.ts";
-import { pick, enableDrop, askRemove, removeLocal } from "./import.ts";
+import { pick, enableDrop, askRemove, removeLocal, importFiles } from "./import.ts";
 
 function routePage() {
   const [page, id] = route();
@@ -72,7 +83,8 @@ function start() {
   });
   tap(main, (action, b) => {
     const { page } = routePage();
-    if (action === "project") return resourceAction("project");
+    if (action === "project" || action === "practice-kit") return resourceAction(action);
+    if (action === "try-ai" || action === "try-gallery") return importFiles([practiceFile()], action);
     if (action === "import") return pick(page === "make" ? "make" : "gallery");
     if (action === "import-ref") return pick("ai");
     if (action === "import-result") return pick("result");

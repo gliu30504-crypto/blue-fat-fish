@@ -6,9 +6,9 @@ import { batchLimit, batchBytes, parseZip } from "./archive.ts";
 import { local, drafts, related, favorites, countFavorites, view, go, route } from "./state.ts";
 import { notify, warn, chunkBlob, idle, imageTypes, dialog } from "./ui.ts";
 import { localUrl, imageFrom, paintOriginal, toBlob, cardCanvas } from "./render.ts";
-import { activePlan, useReferences, primaryRef } from "./ai.ts";
+import { activePlan, useReferences, primaryRef, usePractice } from "./ai.ts";
 
-type Purpose = "gallery" | "make" | "ai" | "result";
+type Purpose = "gallery" | "make" | "ai" | "result" | "try-ai" | "try-gallery";
 let sequence = 0;
 let reading = false;
 function revoke(c: Card) {
@@ -146,7 +146,10 @@ export async function importFiles(files: File[], purpose: Purpose) {
     const first = cards[0];
     view.filter = "全部";
     view.query = "";
-    if (purpose === "ai") {
+    if (purpose === "try-ai" || purpose === "try-gallery") {
+      usePractice(cards.map((c) => c.id));
+      go(purpose === "try-ai" ? "ai" : "gallery");
+    } else if (purpose === "ai") {
       useReferences(cards.map((c) => c.id));
       go("ai");
     } else if (purpose === "result" || purpose === "make") {

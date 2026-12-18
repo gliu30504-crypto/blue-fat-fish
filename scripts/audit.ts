@@ -7,6 +7,7 @@ import { parseCatalog, type Library, type Edition } from "../src/art/catalog.ts"
 import { diagnose } from "../src/art/pixels.ts";
 import { decode } from "../src/cli/imaging.ts";
 import { skillSources } from "./skill.ts";
+import { lessons } from "../src/studio/practice.ts";
 
 const read = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
 const decodeJson = (bytes: Uint8Array) => JSON.parse(read(bytes));
@@ -37,6 +38,35 @@ export async function audit(
     "quality.json",
     "blue-fat-fish-skill.zip",
   ];
+  const exercise = edition === "public" && count === 0;
+  const kitName = "blue-fat-fish-practice.zip";
+  if (exercise) {
+    expected.push(kitName);
+    const kit = unzipSync(disk[kitName]);
+    const manifest = parseCatalog(decodeJson(kit["catalog.json"]));
+    assert.deepEqual(
+      manifest.map((c) => c.id),
+      lessons.map((c) => c.id),
+    );
+    const files = ["README.txt", "LICENSE", "catalog.json", "CREDITS.txt"];
+    for (const [index, item] of manifest.entries()) {
+      const vector = "vectors/" + item.id + ".svg";
+      const raw = "drawings/" + item.file;
+      const ready = "stickers/" + item.file;
+      files.push(vector, raw, ready);
+      const uri = lessons[index].image;
+      assert.equal(read(kit[vector]), decodeURIComponent(uri.slice(uri.indexOf(",") + 1)));
+      assert.equal(item.source, "independent");
+      assert.equal(item.rights.state, "cleared");
+      assert.equal(item.rights.license, "MIT");
+      assert.equal(item.rights.sha256, sha256(kit[raw]));
+      assert.equal(header(kit[raw]).width, 800);
+      const { source } = await decode(kit[ready]);
+      assert.equal(source.width, 512);
+      assert.ok(diagnose(source, "sticker").passed);
+    }
+    assert.deepEqual(keys(kit), files.sort());
+  }
   const ready = lib.items.filter((i) => i.kind === "finished" || i.kind === "editable");
   const art = count ? unzipSync(disk["art.zip"]) : {};
   const finished = ready.length ? unzipSync(disk["stickers.zip"]) : {};
@@ -102,6 +132,10 @@ export async function audit(
     assert.ok(embedded);
     const page = JSON.parse(embedded[1]) as Library;
     assert.equal(page.edition, edition);
+    if (exercise) {
+      assert.ok(page.practice);
+      assert.equal(sha256(Buffer.from(page.practice, "base64")), sha256(disk[kitName]));
+    } else assert.equal(page.practice, undefined);
     assert.deepEqual(
       page.items.map((i) => i.id),
       lib.items.map((i) => i.id),

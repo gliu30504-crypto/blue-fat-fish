@@ -5,6 +5,7 @@ import { mkdirSync, rmSync } from "node:fs";
 import { makeAssets, asData } from "./assets.ts";
 import { pathOf, store, read, replaceBuild } from "./files.ts";
 import { makeSkill } from "./skill.ts";
+import { practiceArchive } from "./practice.ts";
 import type { Library } from "../src/art/catalog.ts";
 
 const { values, positionals } = parseArgs({
@@ -49,6 +50,11 @@ function page(library: Library) {
 mkdirSync(staging, { recursive: true });
 try {
   const { data, single } = await makeAssets(folder, staging, edition);
+  if (edition === "public" && !data.items.length) {
+    const archive = await practiceArchive();
+    store(join(staging, "blue-fat-fish-practice.zip"), archive);
+    data.practice = single.practice = Buffer.from(archive).toString("base64");
+  }
   store(join(staging, "index.html"), page(data));
   store(join(staging, "offline.html"), page(single));
   await makeSkill(staging, data, page({ ...single, items: [] }));

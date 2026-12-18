@@ -12,6 +12,11 @@ export const all = <T extends HTMLElement = HTMLElement>(sel: string, scope: Par
   Array.from(scope.querySelectorAll<T>(sel));
 export const main = get("main");
 export const lib = JSON.parse(get("#library").textContent!) as Library;
+export function practiceFile() {
+  if (!lib.practice) throw Error("当前版本不含练习包");
+  const zip = Uint8Array.from(atob(lib.practice), (c) => c.charCodeAt(0));
+  return new File([zip], "blue-fat-fish-practice.zip", { type: "application/zip" });
+}
 export const modal = get<HTMLDialogElement>("#popup");
 export const esc = (s: string) =>
   s.replace(

@@ -40,6 +40,8 @@ export interface Library {
   edition: Edition;
   items: Card[];
   notices: string;
+  /** Only the standalone exercise gallery embeds this offline ZIP. */
+  practice?: string;
   downloads?: { stickers: string; art: string; skill: string };
 }
 

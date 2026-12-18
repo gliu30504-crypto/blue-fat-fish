@@ -2566,6 +2566,26 @@ dialog::backdrop {
   border-color: #8aa0f7;
   box-shadow: 0 8px 18px #21419a12;
 }
+.ref-strip .try-example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 12px;
+  color: #294dcc;
+  font-size: 14px;
+  border: 1px solid #dce6ff;
+  border-radius: 12px;
+  background: #f3f7ff;
+  font-weight: 650;
+}
+.ref-strip .try-example:hover {
+  background: #e6eeff;
+}
+.practice .muted .textlink {
+  vertical-align: middle;
+}
 .ref-strip .empty-ref {
   grid-column: 1/-1;
   width: 100%;

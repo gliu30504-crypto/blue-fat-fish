@@ -69,6 +69,7 @@ FISH_REVIEW=1 npm run test:web
 | --- | --- |
 | `blue-fat-fish.html` | 下载后离线打开。 |
 | `blue-fat-fish-skill.zip` | 给 Agent，含创作指南、脚本和离线编辑器。 |
+| `blue-fat-fish-practice.zip` | 公开角色清单为空时提供。包含自绘图标、无字 PNG、排好字的成品和 SVG 源文件。工具版 HTML 也内嵌同一个包。 |
 | `blue-fat-fish-site.zip` | 解压后将内容置于静态站点目录，保留相对路径。 |
 | `stickers.zip`、`art.zip` | 有相应授权条目时生成。分别装成品和有排版记录的素材。 |
 | `overview.png`、`chat-proof.png` | 有成品时生成的总览、深浅底小图。 |

@@ -13,6 +13,8 @@ Download `studio.html` with GitHub's **Download raw file** button, or unpack the
 | UI | Action |
 | --- | --- |
 | 表情库 | Drop images or a ZIP. Search, preview, favorite and download. |
+| 下载练习包 | Save the four icons as editable SVGs, clean PNGs, captioned stickers and a project ZIP. |
+| 用工房小鱼试一次 | Try the AI workflow with two optional fish icons as references. |
 | 改台词 | Enter one or two lines, then export a 240, 512 or 1024 px transparent PNG. |
 | AI 创作 | Choose up to three references and one of 16 moods. Export a brief with numbered images and a text-free drawing prompt. |
 | 导入并排字 | Import the illustration from a reference-capable image model, carrying your caption and preset forward. |

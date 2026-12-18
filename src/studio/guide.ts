@@ -1,4 +1,4 @@
-import { get, icon, lib, dialog, main, esc, save } from "./ui.ts";
+import { get, icon, lib, dialog, main, esc, save, practiceFile } from "./ui.ts";
 import { isSticker, local, allCards, favorites } from "./state.ts";
 import { works, exportWorks } from "./project.ts";
 import { downloadMany, downloadPack } from "./render.ts";
@@ -9,7 +9,7 @@ export const status =
 export function licenses() {
   dialog(`<div class="modal-main legal"><h2 id="dialog-title">许可与隐私</h2>
     <p>工房代码采用 MIT。字体单独遵循 SIL OFL 1.1。角色、绘画、示例和你的导入文件有各自的权利归属。</p>
-    <p>${lib.edition === "review" ? "此版供私下审阅。标记为 AI 试作的图仅依据缩略图推演，尚未和原作逐张校准。请勿直接公开发布或商业使用。" : lib.items.length ? "下方列出每项素材的署名与使用范围。" : "工具版只含代码、随包字体和创作方法，请导入你有权使用的角色图。"}</p>
+    <p>${lib.edition === "review" ? "此版供私下审阅。标记为 AI 试作的图仅依据缩略图推演，尚未和原作逐张校准。请勿直接公开发布或商业使用。" : lib.items.length ? "下方列出每项素材的署名与使用范围。" : "练习包中的小鱼图标由工房自绘，按 MIT 许可使用。其他角色请导入你有权使用的图片。"}</p>
     <p>页面不上传文件、台词或密钥。已发布条目的收藏编号会留在本机浏览器，本地图及草稿在刷新后消失。手动把文件发给 AI 之前，请核对所选服务的隐私条款。</p>
     <details><summary>查看许可与署名原文 ${icon("down", 16)}</summary><pre>${esc(lib.notices)}</pre></details>
   </div>`);
@@ -31,6 +31,9 @@ export function resources() {
             mine.filter(isSticker).length + " 张 · 当前台词 · PNG 打包",
           ],
         ]
+      : []),
+    ...(lib.practice
+      ? [["practice-kit", "box", "小鱼练习包", "4 张成品、无字图、SVG 源码与可导回的排字工程 · ZIP"]]
       : []),
     ...(count ? [["pack", "download", "成品表情包", count + " 张 PNG · ZIP"]] : []),
     ...(count && !offline
@@ -85,6 +88,11 @@ export async function resourceAction(k: string) {
     case "licenses":
       licenses();
       break;
+    case "practice-kit": {
+      const file = practiceFile();
+      save(file, file.name);
+      break;
+    }
     case "pack":
       await downloadPack("stickers");
       break;

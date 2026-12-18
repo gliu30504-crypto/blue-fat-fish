@@ -89,8 +89,8 @@ async function practice() {
     `
   <section class="gallery practice" aria-labelledby="gallery-title">
     <div class="section-head"><h2 id="gallery-title">先试试排字</h2>
-    <a class="textlink" href="#guide">${icon("book", 16)}快速上手</a></div>
-    <p class="muted">工具版用图标演示，不含待授权的角色图。选一张改字，或拖入图片和素材 ZIP。</p>
+    ${lib.practice ? `<button class="textlink" data-do="practice-kit">${icon("download", 16)}下载练习包</button>` : `<a class="textlink" href="#guide">${icon("book", 16)}快速上手</a>`}</div>
+    <p class="muted">这些是工房自绘的小鱼图标。选一张改字，或拖入自己的角色图。${lib.practice ? ` <button data-do="try-gallery" class="textlink">用这 4 张体验表情库 ${icon("right", 14)}</button>` : ""}</p>
     <div class="tiles">${lessons
       .map(
         (c) => `<a class="sticker-tile" href="#make/${c.id}">
@@ -130,7 +130,7 @@ export function gallery() {
     `
   <section class="gallery" aria-labelledby="gallery-title">
     <div class="section-head">
-      <h2 id="gallery-title">${lib.edition === "review" && lib.items.length && lib.items.every((c) => c.source === "study") ? "试作表情库" : "表情库"}<span id="match-count" aria-live="polite"></span></h2>
+      <h2 id="gallery-title">${lib.items.length && lib.items.every((c) => c.source === "study") ? "试作表情库" : "表情库"}<span id="match-count" aria-live="polite"></span></h2>
       <div class="search-tools"><div class="search">${icon("search", 20)}<input id="search" type="search" autocomplete="off" aria-label="搜索台词或心情" placeholder="搜索台词或心情" value="${esc(view.query)}"><button class="icon-btn" data-do="clear" id="clear" type="button" aria-label="清空搜索">${icon("x", 16)}</button></div>
       <button class="plain import-trigger" data-do="import" aria-label="导入本地素材">${icon("upload", 18)}<span>导入</span></button></div>
     </div>
