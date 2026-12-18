@@ -1,6 +1,6 @@
 # 给 AI Agent 的用法
 
-[回到工房](../README.md) · [Skill 入口](../.agents/skills/blue-fat-fish/SKILL.md)
+[回到工房](../README.md) · [下载独立 Skill](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-skill.zip) · [Skill 入口](../.agents/skills/blue-fat-fish/SKILL.md)
 
 ## 选择入口
 

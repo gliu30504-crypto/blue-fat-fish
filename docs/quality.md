@@ -70,9 +70,28 @@ FISH_REVIEW=1 npm run test:web
 | `blue-fat-fish.html` | 下载后离线打开。 |
 | `blue-fat-fish-skill.zip` | 给 Agent，含创作指南、脚本和离线编辑器。 |
 | `blue-fat-fish-practice.zip` | 公开角色清单为空时提供。包含自绘图标、无字 PNG、排好字的成品和 SVG 源文件。工具版 HTML 也内嵌同一个包。 |
+| `blue-fat-fish-share.zip` | 另行整理的朋友分享包。解压后打开 `studio.html`，另带练习包、Skill、版本源码和许可。 |
 | `blue-fat-fish-site.zip` | 解压后将内容置于静态站点目录，保留相对路径。 |
 | `stickers.zip`、`art.zip` | 有相应授权条目时生成。分别装成品和有排版记录的素材。 |
 | `overview.png`、`chat-proof.png` | 有成品时生成的总览、深浅底小图。 |
 | `CREDITS.txt`、`SHA256SUMS.txt` | 素材说明与发布文件摘要。 |
 
 清单与各压缩包使用固定条目顺序和归档时间。同平台、同依赖的重复构建可直接比较 SHA-256。不同平台、原生绘制引擎和字体回退可能产生差异。
+
+## GitHub Pages 与发布附件
+
+[在线工房](https://gliu30504-crypto.github.io/blue-fat-fish/) 从独立的 `gh-pages` 分支根目录提供。公开版本的编译输出在该分支，源代码在 `main`。[版本下载](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest) 提供离线工房和适合转发的压缩包。部署时从 `dist/public` 复制，不要直接推送整个工作目录。
+
+维护者可以直接用 GitHub 的 Release 页面发布。对于只有工房练习图的版本，也可使用[手动上传流程](../.github/workflows/stage-release.yml)。它仅向已有草稿添加附件，发布版本仍需另行操作。
+
+1. 确定通过测试的提交，创建指向该提交的版本草稿。用 `git archive --format=zip --prefix=blue-fat-fish/ --output=source.zip 提交编号` 取得源码。单独准备分享包，把离线工房改名为 `studio.html`，附上源码 ZIP、练习 ZIP、独立 Skill ZIP、许可与打开说明。核对压缩包文件清单。
+2. 把下面列出的六个文件放进站点的 `downloads/`，在该目录生成总清单。只把已经核对、决定公开的文件放到站点分支，推送即公开。
+3. 在 Actions 里选 **Attach verified downloads to a draft release**，从 `main` 手动运行。填写版本草稿的数字 ID、已审核的 `gh-pages` 完整提交编号和清单本身的 SHA-256。脚本核对每一项后才上传。它不会覆盖同名且内容不同的附件。
+4. 对照草稿里的大小和摘要后再发布。最后用未登录的窗口试用网页版，并下载附件复核。若有额外的角色素材，按各自许可逐项审阅，勿直接套用这份练习包清单。
+
+```sh
+sha256sum CREDITS.txt blue-fat-fish-practice.zip blue-fat-fish-share.zip \
+  blue-fat-fish-site.zip blue-fat-fish-skill.zip blue-fat-fish.html > SHA256SUMS.txt
+sha256sum -c SHA256SUMS.txt
+sha256sum SHA256SUMS.txt
+```

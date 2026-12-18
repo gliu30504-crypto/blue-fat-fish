@@ -1,6 +1,6 @@
 # Blue Fat Fish Studio
 
-[中文](README.md) · [Single-file studio](studio.html) · [Agent Skill](.agents/skills/blue-fat-fish/SKILL.md)
+[**Open the studio**](https://gliu30504-crypto.github.io/blue-fat-fish/) · [Offline bundle](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-share.zip) · [Download the Agent Skill](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-skill.zip) · [中文](README.md)
 
 Build expressive chat stickers from a reference image, then typeset Chinese dialogue offline. The editor has a Chinese interface. Four variations of the studio's fish icon let you practice without sharing a character drawing. The character guide describes a blue-haired chibi maid with fin-shaped ears. Supply a reference you have permission to use.
 
@@ -8,7 +8,7 @@ Build expressive chat stickers from a reference image, then typeset Chinese dial
 
 ## No installation required
 
-Download `studio.html` with GitHub's **Download raw file** button, or unpack the repository ZIP. Open the file in a recent browser.
+Use the [web app](https://gliu30504-crypto.github.io/blue-fat-fish/) on a phone or computer. For offline use, save the [single HTML file](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish.html) and open it in a recent browser. The [practice pack](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-practice.zip) includes captioned PNGs, unlettered drawings, SVG sources and layout settings.
 
 | UI | Action |
 | --- | --- |

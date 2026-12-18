@@ -49,6 +49,6 @@ npm run -s fish -- create --ref identity.png --ref style.png --idea cake --out l
 
 仅在有权上传图片且接受费用时，在本机环境中设置 `OPENAI_API_KEY`，再给其中一条命令加 `--send`。请勿把密钥粘贴到提示词或放进仓库。`--in` 与 `--send` 不能一起使用。请求固定发往 `https://api.openai.com/v1/images/edits`。工具会把参考图重新编码为匿名 PNG，发送绘图描述、编号图片和模型参数。画面描述里请勿包含隐私内容。独立台词字段不会发送。
 
-默认模型为 `gpt-image-2.5-sunburst`。可用 `--model` 指定有权限的 GPT Image 型号。一次请求一张 1024 × 1024 高质量 PNG。`gpt-image-2` 不传透明背景参数，结果需自行检查底色。`gpt-image-1.5` 使用高输入保真参数。支持项、费用、额度和地区以 [OpenAI 图像文档](https://developers.openai.com/api/docs/guides/image-generation/) 和账户状态为准。
+默认模型为 `gpt-image-2.5-sunburst`。可用 `--model` 指定有权限的 GPT Image 型号。一次请求一张 1024 × 1024 高质量 PNG。`gpt-image-2` 不传透明背景参数，结果需自行检查底色。早于 GPT Image 2 的云端型号已经退役，旧参数仅供兼容性测试。支持项、费用、额度和地区以 [OpenAI 图像文档](https://developers.openai.com/api/docs/guides/image-generation/) 和账户状态为准。
 
 请求不会自动重试。超时后先查用量，避免重复扣费。`create` 会在本地排版前保留已校验的服务返回图 `response.png`。仓库测试使用模拟响应，不自动调用收费服务。
