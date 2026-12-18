@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>蓝色大肥鱼 · 表情工房</title>
+  <meta name="description" content="在本地收藏、改字、打包下载。用参考图和创作单，让 AI 画出下一张大肥鱼表情。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%233859d5' rx='14'/%3E%3Cellipse cx='20' cy='24' rx='13' ry='11' fill='white'/%3E%3Cpath d='M29 24 41 15V33Z' fill='white'/%3E%3Ccircle cx='15' cy='22' r='2' fill='%23252f63'/%3E%3C/svg%3E">
+  <style>@@STYLES@@</style>
+</head>
+<body>
+  <a href="#main" class="skip">跳到内容</a>
+  <header class="topbar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#gallery" aria-label="蓝色大肥鱼工房首页">
+        <svg class="brand-logo" viewBox="0 0 70 54" aria-hidden="true">
+          <g stroke="#192b60" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M45 28Q57 15 65 17Q66 26 61 30Q66 34 64 44Q54 43 46 35Z" fill="#78c5ff"/>
+            <path d="M26 16Q28 6 39 5L38 17" fill="#7ac8ff"/>
+            <path d="M4 30C5 16 21 11 32 13C48 15 55 28 49 38C44 48 24 52 11 44Q3 39 4 30Z" fill="#6887ff"/>
+            <path d="M7 36Q23 31 46 40Q37 49 21 47Q10 45 7 36Z" fill="#ecfaff" stroke="none"/>
+            <path d="M32 27Q39 27 38 35Q34 38 30 34" fill="#9cdcff"/>
+            <path d="M12 28V30M22 27V29M16 34Q18 36 20 33" stroke-width="3"/>
+          </g>
+          <circle cx="11" cy="11" r="4.8" fill="#fff" stroke="#4264d9" stroke-width="2.4"/>
+          <circle cx="20" cy="4" r="2.6" fill="#7ec9ff"/>
+        </svg>
+        <span>大肥鱼工房</span>
+      </a>
+      <nav id="nav" aria-label="工房导航">
+        <a href="#gallery" data-page="gallery"><i data-icon="grid"></i>表情库</a>
+        <a href="#make" data-page="make"><i data-icon="pencil"></i>改台词</a>
+        <a href="#ai" data-page="ai"><i data-icon="magic"></i>AI 创作</a>
+        <a href="#guide" data-page="guide"><i data-icon="book"></i>使用指南</a>
+      </nav>
+      <div class="bar-actions">
+        <button id="starred" class="plain" type="button"><i data-icon="heart"></i><span>收藏</span><b id="fav-count" hidden></b></button>
+        <button id="resources" class="secondary small" type="button"><i data-icon="box"></i>资源下载</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap"></main>
+  <footer class="wrap">
+    <span>蓝色大肥鱼 <span class="sep">/</span> <span id="edition"></span></span>
+    <div><a href="#guide">快速上手</a><button id="license" class="textlink">许可与隐私</button></div>
+  </footer>
+  <dialog id="popup" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>本地排字、下载和画廊需要 JavaScript。也可以到压缩包的 stickers 目录查看成品。</noscript>
+  <script type="application/json" id="library">@@LIBRARY@@</script>
+  <script>@@APP@@</script>
+</body>
+</html>

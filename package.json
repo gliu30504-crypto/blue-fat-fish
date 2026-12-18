@@ -5,15 +5,23 @@
   "type": "module",
   "description": "蓝色大肥鱼表情工房 · Offline sticker studio and reference-led Agent Skill",
   "license": "MIT",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "fish": "node src/cli/fish.ts",
     "build": "node scripts/build.ts",
     "preview": "node scripts/preview.ts",
+    "format": "prettier --write src scripts tests .agents/skills/blue-fat-fish/scripts playwright.config.ts package.json tsconfig.json",
+    "format:check": "prettier --check src scripts tests .agents/skills/blue-fat-fish/scripts playwright.config.ts package.json tsconfig.json",
+    "guard": "node scripts/guard.ts",
+    "screenshots": "node scripts/screenshots.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test tests/unit/*.test.ts",
     "test:web": "playwright test",
-    "check": "npm run typecheck && npm test && npm run build && npm run test:web",
+    "check": "npm run typecheck && npm test && npm run release && npm run test:web",
+    "verify": "node scripts/verify.ts",
+    "studio": "node scripts/release.ts --studio",
     "release": "node scripts/release.ts"
   },
   "dependencies": {
@@ -25,6 +33,8 @@
     "@playwright/test": "1.61.1",
     "@types/node": "22.20.8",
     "esbuild": "0.28.2",
+    "playwright-core": "1.61.1",
+    "prettier": "3.8.3",
     "typescript": "5.9.3"
   }
 }

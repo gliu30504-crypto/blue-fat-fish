@@ -1,0 +1,13 @@
+dist
+out
+local
+private
+node_modules
+vendor
+coverage
+test-results
+playwright-report
+src/art/font-data.ts
+src/studio/index.html
+studio.html
+package-lock.json

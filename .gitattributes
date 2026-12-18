@@ -4,3 +4,7 @@
 *.webp binary
 *.jpg binary
 *.woff2 binary
+*.jpeg binary
+studio.html -diff linguist-generated=true
+src/art/font-data.ts -diff linguist-generated=true
+vendor/** linguist-vendored=true

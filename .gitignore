@@ -19,3 +19,16 @@
 Thumbs.db
 *.swp
 *.pfx
+/artwork/drawings/
+/.agents/skills/blue-fat-fish/assets/*.png
+/.agents/skills/blue-fat-fish/assets/*.jpg
+/.agents/skills/blue-fat-fish/assets/*.webp
+*.tar
+*.tar.gz
+*.7z
+*.rar
+*.sqlite
+*.db
+.idea/
+.vscode/
+.envrc

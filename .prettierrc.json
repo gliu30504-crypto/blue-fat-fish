@@ -1,0 +1,8 @@
+{
+  "printWidth": 105,
+  "semi": true,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "proseWrap": "preserve",
+  "endOfLine": "lf"
+}
