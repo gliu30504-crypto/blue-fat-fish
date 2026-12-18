@@ -20,11 +20,19 @@ import { copyPng, cardCanvas, downloadCard, downloadMany, downloadPack, toBlob }
 function hero() {
   const c = lib.items.find((x) => x.id === "roger") ?? lib.items[0] ?? local[0];
   const canPack = lib.items.some(isSticker);
+  const intro =
+    lib.edition === "review"
+      ? lib.items.length && lib.items.every((c) => c.source === "study")
+        ? lib.items.length + " 张 AI 试作，仅供私下审阅。挑一张看看，或换句台词。"
+        : "私人素材库，仅供审阅。选择一张，查看来源和使用范围。"
+      : lib.items.length
+        ? "挑一张收藏，或给大肥鱼换句台词。"
+        : "导入你的角色图，排好中文台词，做一套会说话的表情。";
   return `<section class="hero ${!c ? "no-art" : ""}" aria-labelledby="headline">
     <div class="hero-copy">
       <div class="eyebrow"><span class="ripples" aria-hidden="true">〰</span> BLUE FAT FISH</div>
       <h1 id="headline">蓝色大肥鱼<span>${c ? "表情包" : "表情工房"}</span></h1>
-      <p>${lib.items.length ? "挑一张发给朋友，或给大肥鱼换句台词。" : "导入你的角色图，排好中文台词，做一套会说话的表情。"}</p>
+      <p>${intro}</p>
       <div class="actions">
         ${canPack ? `<button class="primary" data-do="pack">${icon("download")}下载整套</button>` : `<button class="primary" data-do="import">${icon("upload")}导入图片</button>`}
         <a class="secondary" href="#${c ? "make" : "ai"}">${icon(c ? "pencil" : "magic")}${c ? "自己做一张" : "用 AI 画一张"}</a>

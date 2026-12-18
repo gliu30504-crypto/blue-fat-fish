@@ -127,3 +127,25 @@ test("paste-like characters in filenames and metadata are rendered literally, ne
   await expect(element(page, "dialog-title")).toHaveText(title);
   await expect(page.locator("#not-element")).toHaveCount(0);
 });
+
+test("file picker stays connected and accepts the same selection on repeated visits", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const source = imageFile("one.png", 344);
+  for (let n = 1; n <= 3; n++) {
+    await upload(page, firstImport(page), source);
+    await expect(page.locator(".mine-stamp")).toHaveCount(n);
+    expect(
+      await element(page, "file-picker").evaluate(
+        (e) => e.isConnected && (e as HTMLInputElement).files?.length === 0,
+      ),
+    ).toBe(true);
+  }
+  await page.locator('nav [data-page="ai"]').click();
+  await upload(page, action(page, "import-ref").first(), source);
+  await expect(element(page, "refnote")).toContainText("本地图 4");
+  await upload(page, action(page, "import-result"), source);
+  await expect(page).toHaveURL(/#make\/local-5/);
+  await expect(element(page, "file-picker")).toHaveValue("");
+});

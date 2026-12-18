@@ -16,6 +16,10 @@ test("collection has real previews, favorites survive reload and individual down
   await page.goto("/");
   await expect(element(page, "edition")).toContainText(review ? "审阅" : "表情工房");
   await expect(page.locator("#grid article")).toHaveCount(list.length);
+  if (review) {
+    await expect(page.locator(".hero-copy p")).toContainText("审阅");
+    await expect(page.locator(".hero-copy p")).not.toContainText("发给朋友");
+  }
   expect(list.length).toBeGreaterThan(0);
   expect(
     await page.evaluate(async () => {

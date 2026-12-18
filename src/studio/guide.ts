@@ -124,11 +124,11 @@ export async function resourceAction(k: string) {
 export function guide(skill = false) {
   const example =
     lib.items.find((x) => x.id === "focus") ?? lib.items.find((c) => c.kind === "editable");
-  main.innerHTML = `<div class="page-intro"><div><h1>怎么用大肥鱼工房</h1><p>只想发图就去表情库。想画一个新梗，从角色参考图开始。</p></div></div>
+  main.innerHTML = `<div class="page-intro"><div><h1>怎么用大肥鱼工房</h1><p>想浏览成品就去表情库。想画一个新梗，从角色参考图开始。</p></div></div>
     <div class="guide-layout">
     <section class="guide-text">
       <h2>三种玩法</h2>
-      <article><span class="step">1</span><div><h3>挑一张，直接发</h3>
+      <article><span class="step">1</span><div><h3>挑一张，看看大图</h3>
         <p>在<a href="#gallery">表情库</a>搜索「上班」「委屈」等词，点图片看大图，用左右键切换。点爱心收藏，在资源下载里把喜欢的几张打成一包。</p></div></article>
       <article><span class="step">2</span><div><h3>画面不动，换句台词</h3>
         <p>进入<a href="#make">改台词</a>，选无字底图或从设备导入，写一句聊天里真的会发的话。回车可分两行。点「聊天大小」看缩略图，用「对照检查」并排看角色与成品，再下载透明 PNG。改字不会替换整套的默认台词，想打包改动请用「资源下载 → 我的排字成品」。</p></div></article>

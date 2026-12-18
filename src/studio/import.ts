@@ -35,13 +35,17 @@ export function removeLocal() {
   go("gallery");
 }
 export function pick(purpose: Purpose) {
-  const input = document.createElement("input");
-  input.type = "file";
+  // Keep the picker in the document until the native dialog resolves.
+  // Clearing its value also lets a user choose the same file twice.
+  const input = document.querySelector<HTMLInputElement>("#file-picker")!;
+  input.value = "";
   input.multiple = purpose !== "result";
   input.accept = imageTypes + (purpose !== "result" ? ",.zip,application/zip" : "");
-  input.addEventListener("change", () => {
-    void importFiles(Array.from(input.files ?? []), purpose);
-  });
+  input.onchange = () => {
+    const files = Array.from(input.files ?? []);
+    input.value = "";
+    void importFiles(files, purpose);
+  };
   input.click();
 }
 type Incoming = { blob: Blob; item?: CatalogItem | undefined };
