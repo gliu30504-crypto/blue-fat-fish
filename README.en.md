@@ -1,42 +1,23 @@
 # Blue Fat Fish Studio
 
-[**Open the studio**](https://gliu30504-crypto.github.io/blue-fat-fish/) · [Offline bundle](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-share.zip) · [Download the Agent Skill](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-skill.zip) · [中文](README.md)
+[Open the studio](https://gliu30504-crypto.github.io/blue-fat-fish/) · [Download the illustrated Skill](https://gliu30504-crypto.github.io/blue-fat-fish/blue-fat-fish-skill.zip) · [Original PNGs](originals/) · [中文](README.md)
 
-Build expressive chat stickers from a reference image, then typeset Chinese dialogue offline. The editor has a Chinese interface. Four variations of the studio's fish icon let you practice without sharing a character drawing. The character guide describes a blue-haired chibi maid with fin-shaped ears. Supply a reference you have permission to use.
+Blue Fat Fish is a blue-haired whale maid. She swears she barely ate anything while balancing four empty bowls.
 
-![Offline editor with a fish icon, two fonts and a transparent preview](docs/editor.png)
+| Just a bite | Still typing | Caught | All mine |
+| --- | --- | --- | --- |
+| [![Rice bowls](workshop/thumb/bite.webp)](originals/bite.png) | [![Asleep at the keyboard](workshop/thumb/typing.webp)](originals/typing.png) | [![Laptop](workshop/thumb/panic.webp)](originals/panic.png) | [![Coins](workshop/thumb/hoard.webp)](originals/hoard.png) |
 
-## No installation required
+## Create a new pose
 
-Use the [web app](https://gliu30504-crypto.github.io/blue-fat-fish/) on a phone or computer. For offline use, save the [single HTML file](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish.html) and open it in a recent browser. The [practice pack](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-practice.zip) includes captioned PNGs, unlettered drawings, SVG sources and layout settings.
+Install the [blue-fat-fish Skill](.agents/skills/blue-fat-fish/) with its seven reference images in an agent that supports reference-based image generation. Try asking it to draw “I am working” as she secretly pets a whale beneath her desk. Or open [画新动作](https://gliu30504-crypto.github.io/blue-fat-fish/#draw), choose three drawings, describe a scene, and send the resulting reference sheet to ChatGPT. The image model runs in the conversation.
 
-| UI | Action |
-| --- | --- |
-| 表情库 | Drop images or a ZIP. Search, preview, favorite and download. |
-| 下载练习包 | Save the four icons as editable SVGs, clean PNGs, captioned stickers and a project ZIP. |
-| 用工房小鱼试一次 | Try the AI workflow with two optional fish icons as references. |
-| 改台词 | Enter one or two lines, then export a 240, 512 or 1024 px transparent PNG. |
-| AI 创作 | Choose up to three references and one of 16 moods. Export a brief with numbered images and a text-free drawing prompt. |
-| 导入并排字 | Import the illustration from a reference-capable image model, carrying your caption and preset forward. |
-| 对照检查 | Check identity and gesture, then inspect light and dark previews at 96 px. |
-| 保存我的工程 | Download a portable work ZIP before reloading the page. Drop it back into the gallery to resume. |
+## Change the caption
 
-The browser never sends your files to an image model. Choose a provider yourself and check usage terms and costs. Keep your untouched originals separately. A local work ZIP contains re-encoded copies.
+Open 做表情, choose one of ten poses and type a short line. Clear the text for an unlettered version. Switch between four lettering styles, check at chat size, and export a PNG. The gallery has 23 existing stickers and one new finished piece. Three more unlettered poses are available alongside them in [originals](originals/). Local edits and favorites stay in the browser.
 
-## Agent and CLI
+## Development
 
-Copy `.agents/skills/blue-fat-fish` to your client's skills directory or work inside the checkout with a compatible client. Ask it to use the attached character image, create a new reaction with no lettering, then render and check the exact caption separately. The standalone prompt script only needs Node.js 22.18 or newer.
+With Node.js 22.18 or later, run `npm run test:workshop`, `npm run build`, then `npm run preview`. Open [localhost](http://127.0.0.1:4173/). Deploy the contents of `dist/workshop`. The [legacy offline editor](studio.html) remains available for project archives.
 
-```sh
-node .agents/skills/blue-fat-fish/scripts/plan.mjs --idea cake --prompt
-npm ci --ignore-scripts
-npm run -s fish -- create --ref identity.png --in illustration.png --text '就一口' --idea cake --out local/my-sticker
-```
-
-This writes a captioned sticker, a working drawing, a side-by-side proof and an explicit technical report. Visual review remains a human or vision-agent task. The optional online generation path requires an explicit `--send` flag and a local API key. The standalone Skill omits the API client.
-
-## Building
-
-Run `npm run build` and `npm run preview` to serve the public edition locally. For tests use `npx playwright install chromium` and `npm run check`. Run `npm run release` to assemble local distribution files in `dist/packages`. A separate review mode reads a private catalog. Public builds require per-file clearance tied to a digest.
-
-The code and studio logo exercises are [MIT licensed](LICENSE). Fonts have their [own licenses](vendor/README.md). Rights in characters and input or generated images remain separate. The starter distribution omits unverified artwork.
+The [MIT license](LICENSE) covers code and instructions. Artwork is provided for personal chat and same-character sticker creation. The [fonts](workshop/fonts/README.md) have separate SIL OFL licenses.

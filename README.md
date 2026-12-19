@@ -1,78 +1,48 @@
-# 蓝色大肥鱼表情工房
+# 蓝色大肥鱼表情工坊
 
-**把「收到」「在写了」「就一口」变成能发进聊天框的中文表情。**
+**[打开工坊](https://gliu30504-crypto.github.io/blue-fat-fish/) · [下载带原画的 Skill](https://gliu30504-crypto.github.io/blue-fat-fish/blue-fat-fish-skill.zip) · [PNG 原图](originals/) · [English](README.en.md)**
 
-[**在线做表情**](https://gliu30504-crypto.github.io/blue-fat-fish/)　·　[下载工具包](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-share.zip)　·　[下载 Agent Skill](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-skill.zip)　·　[English](README.en.md)
+大肥鱼是那个偷吃白饭还要理直气壮的蓝发鲸鱼女仆。试着跟她说“就吃了一点点”，然后数数她手上的空碗。
 
-手机和电脑都能用。图片和台词留在浏览器里，排字和导出不需要账号或密钥。想让 AI 画新动作时，由你选择绘图工具。
+| 就吃了一点点 | 在写了在写了 | 我能解释！ | 你的额度归我了 |
+| --- | --- | --- | --- |
+| [![鼓着腮帮，一摞空碗](workshop/thumb/bite.webp)](originals/bite.png) | [![睡着了还在敲键盘](workshop/thumb/typing.webp)](originals/typing.png) | [![从屏幕后面探头](workshop/thumb/panic.webp)](originals/panic.png) | [![抱着金币偷跑](workshop/thumb/hoard.webp)](originals/hoard.png) |
 
-[![质量检查](https://github.com/gliu30504-crypto/blue-fat-fish/actions/workflows/quality.yml/badge.svg)](https://github.com/gliu30504-crypto/blue-fat-fish/actions/workflows/quality.yml)　[所有下载](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest) · [创作示例](docs/creation.md) · [素材整理](docs/artwork.md) · [使用指南](https://gliu30504-crypto.github.io/blue-fat-fish/#guide)
+## 想让她做一个新动作
 
-![工房界面，展示本地导入、AI 创作和四种排字练习](docs/preview.png)
+把 [blue-fat-fish](.agents/skills/blue-fat-fish/) 文件夹装进支持 Agent Skills 和参考图生图的客户端。仓库里已带上这份 Skill。单独下载时解压后保留 `assets` 文件夹，里面有 7 张参考原画。在支持图像生成的对话里试试这句话。
 
-## 第一次用，先做一张
+> 用 $blue-fat-fish 画一张「我没摸鱼」。她一本正经地盯着电脑，手却偷偷伸进鱼缸，戳得小鲸鱼翻了个白眼。
 
-1. 打开[在线工房](https://gliu30504-crypto.github.io/blue-fat-fish/)，或者保存[单文件离线版](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish.html)后用现代浏览器打开。仓库里也有同一份 [studio.html](studio.html)。
-2. 选一张练习图，或者点「导入图片」选自己的透明底图。在「改台词」里输入一句话，例如「马上就来！」。回车可以分两行。
-3. 点「聊天大小」和「对照检查」，在浅色、深色背景上核对文字。下载 240、512 或 1024 像素的 PNG。
-4. 下次还想改，点「资源下载 → 保存我的工程」。把 ZIP 拖回表情库，底图和排字会一起恢复。
+没有装 Skill 也可以在[画新动作](https://gliu30504-crypto.github.io/blue-fat-fish/#draw)选三张原画，写动作和台词，保存参考单。把这**一张图**发给 ChatGPT，告诉它“照单画一张”。参考图里的旧字无需复用。新图在对话里生成，工坊不会代你发送或扣费。
 
-**手头没有角色图也可以试。** 点首页的「用这 4 张体验表情库」就能试搜索、收藏、打包。点[下载练习包](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-practice.zip)可以得到 4 张小鱼成品、无字 PNG、SVG 源文件和可导回的排字工程。在「AI 创作」里点「用工房小鱼试一次」，就能用两张小鱼参考图做出「马上就到！」的创作单。
+| 角色和比例 | 发色和眼睛 | 表演和道具 |
+| --- | --- | --- |
+| [![就吃白饭](workshop/thumb/just_eat_rice.webp)](originals/just_eat_rice.png) | [![我要吃更多token](workshop/thumb/more_tokens_please.webp)](originals/more_tokens_please.png) | [![终于上当了](workshop/thumb/glm_price_trick.webp)](originals/glm_price_trick.png) |
 
-蓝色大肥鱼的角色指南描述的是蓝发小鱼女仆。工具版的自绘小鱼图标只用于练习，角色画稿另行核对许可，不附未确认的原作、试作或私人文件。
+## 只想改台词
 
-![同一张无字图可以换台词、字形、颜色、位置、弧度和尺寸](docs/editor.png)
+打开[做表情](https://gliu30504-crypto.github.io/blue-fat-fish/#make)，点一个动作，输入台词。可以手动换行，或清空台词保留无字版。调整字形、字号、弧度和位置后，在 96 像素聊天预览里检查，再下载透明 PNG。支持 240、512、1024 和 1254 像素。
 
-## 想让鱼做个新动作
+- 10 个可改字动作，4 种排字样式。自己导入的底图也能配字。
+- [表情库](https://gliu30504-crypto.github.io/blue-fat-fish/#gallery)包含 23 张系列原作和 1 张新作。按台词、心情或关键词搜索。收藏仅保存在当前浏览器中。
+- [原图目录](originals/)另外收录了三张这次新画的无字图。网页采用轻量 WebP，点原图链接可以下载完整 PNG。少数原作自带背景。
+- 本地配字不需要 API 密钥。绘制新动作需要能读取参考图的图像模型，使用额度由所选工具决定。
 
-试试把[「摸鱼中」](https://gliu30504-crypto.github.io/blue-fat-fish/#ai/@fishbreak)画成真的在摸鱼。手指戳出一个浅窝，小鱼翻个白眼，隔着屏幕也看得出她在偷懒。
+## 在本地运行
 
-1. 在「AI 创作」选择一至三张参考图。第一张管角色，第二张管画风，第三张管情绪幅度。自带其他角色时勾选相应选项。
-2. 展开「试用场景示例」，选「摸鱼中」，改写动作或台词。下载创作包。
-3. 解压后，将编号参考图按顺序附给你选择的绘图工具，只粘贴 `prompt.txt`。先画透明、无字的单张贴纸。
-4. 回到工房点「导入并排字」，台词与排版预设会跟过来。遮住字再看一遍，核对眼神、手势和道具。错字可以单改，人物无需重画。
-
-工房内有 16 种情绪与动作、4 份可改写场景、2 套内置中文字体、6 种配色和 3 种排法。浏览器端只在本地处理文件。实际绘画由你选择的图像模型完成，上传前请核实参考图权限及服务费用。
-
-## 给 Agent
-
-本仓库已包含 [`.agents/skills/blue-fat-fish`](.agents/skills/blue-fat-fish)。支持 Agent Skills 的客户端可直接读取，也可以把整个文件夹放进 `~/.agents/skills/` 并新开会话。[独立 Skill 包](https://github.com/gliu30504-crypto/blue-fat-fish/releases/latest/download/blue-fat-fish-skill.zip)多带一个离线工房和可选命令行工具。[安装与验收](docs/agents.md)
-
-> 用 $blue-fat-fish 把我附的角色画成「在写了」。手指飞快敲键盘，眼睛心虚地往旁边瞟。保留无字版，单独排中文，给我透明 PNG 和深浅底校样。
-
-用 Node.js 22.18+，不装依赖也能试创作单。
+使用 Node.js 22.18 或更新版本。新版工坊使用浏览器原生模块，运行以下命令即可，无须安装依赖。
 
 ```sh
-node .agents/skills/blue-fat-fish/scripts/plan.mjs --idea fishbreak
-```
-
-有了角色参考和 AI 返回的无字底图，一条命令完成排字、校样和技术检查。
-
-```sh
-npm ci --ignore-scripts
-npm run -s fish -- create --ref reference.png --in drawing.png --idea fishbreak --out local/my-first-fish
-```
-
-打开 `local/my-first-fish/sticker.png` 和 `proof.png`。校样含参考图，请留在获准范围内。更多例子见 [命令行与可选绘图 API](docs/cli.md)。
-
-## 整理素材库
-
-- 多选或拖入 PNG、JPEG、WebP 或普通 ZIP。表情库支持搜索、分类、收藏、逐张预览和筛选打包。导入后点卡片里的「整理名称与分类」，可区分原表情、可改字底图、示例与参考。
-- 改过的台词保存在当前页面内。下载「我的排字成品」可打包改动，「下载整套」保留随包的默认排字。
-- 大批量归档、重复文件处理、素材许可与公开构建见 [素材手册](docs/artwork.md)。请另外保留原始文件。
-
-## 本地开发与质量检查
-
-```sh
-npm ci --ignore-scripts
+npm run test:workshop
 npm run build
 npm run preview
 ```
 
-浏览器访问 `http://127.0.0.1:4173`。`npm run release` 生成静态站点、单文件工房、Skill ZIP 和 SHA-256 清单，全程只写本地。首次运行浏览器测试前执行 `npx playwright install chromium`，之后运行 `npm run check`。
+打开 [本地工坊](http://127.0.0.1:4173/)。公开站点使用 `dist/workshop/`。渲染与排字见 [paint.js](workshop/paint.js)，网页交互见 [studio.js](workshop/studio.js)。[素材清单](workshop/approved.json)逐一核对原图、网页图、缩略图与 Skill 参考图。增加素材前先核实来源、公开范围和图片元数据。
 
-[架构与测试方法](docs/quality.md) · [贡献指南](CONTRIBUTING.md) · [隐私与安全](SECURITY.md)
+[旧版单文件工具](studio.html)保留练习、批量导入和工程归档功能。维护旧版或运行[命令行工具](docs/cli.md)前先执行 `npm ci --ignore-scripts`。使用 `npm run build:legacy` 和 `npm run preview:legacy` 复现旧版。早期 Release 仅供历史版本使用。
 
-## 许可
+## 使用范围
 
-代码、说明与工房自绘图标使用 [MIT](LICENSE)。两款字体遵循 [SIL OFL 1.1](vendor/README.md)，随包保留许可。角色设定背后的形象权利、导入素材及生成作品按各自权利与服务条款处理。请勿把代码许可当成角色或图库授权。
+代码和说明按 [MIT](LICENSE) 提供。角色插画供个人聊天及同角色表情创作使用。代码许可不覆盖角色、插画或字体。两款内置字体各自遵循 [SIL OFL 1.1](workshop/fonts/README.md)。

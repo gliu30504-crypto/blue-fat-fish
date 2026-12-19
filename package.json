@@ -10,10 +10,13 @@
   },
   "scripts": {
     "fish": "node src/cli/fish.ts",
-    "build": "node scripts/build.ts",
-    "preview": "node scripts/preview.ts",
+    "build": "node workshop/build.mjs",
+    "build:legacy": "node scripts/build.ts",
+    "preview": "node workshop/preview.mjs",
+    "preview:legacy": "node scripts/preview.ts",
     "format": "prettier --write src scripts tests .agents/skills/blue-fat-fish/scripts playwright.config.ts package.json tsconfig.json",
     "format:check": "prettier --check src scripts tests .agents/skills/blue-fat-fish/scripts playwright.config.ts package.json tsconfig.json",
+    "test:workshop": "node workshop/verify.mjs",
     "guard": "node scripts/guard.ts",
     "screenshots": "node scripts/screenshots.ts",
     "typecheck": "tsc -p tsconfig.json",
@@ -22,7 +25,7 @@
     "check": "npm run typecheck && npm test && npm run release && npm run test:web",
     "verify": "node scripts/verify.ts",
     "studio": "node scripts/release.ts --studio",
-    "release": "node scripts/release.ts"
+    "release": "node scripts/release.ts && node workshop/package.mjs"
   },
   "dependencies": {
     "@napi-rs/canvas": "1.2.1",

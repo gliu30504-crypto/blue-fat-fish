@@ -1,7 +1,4 @@
 interface:
-  display_name: "蓝色大肥鱼表情工房"
-  short_description: "根据参考图画同一只蓝发小鱼女仆，单独排字，复核聊天尺寸"
-  default_prompt: "用 $blue-fat-fish 做一张「在写了」表情，表面认真、其实有点心虚。保留无字版。"
-  brand_color: "#3958DD"
-policy:
-  allow_implicit_invocation: true
+  display_name: "蓝色大肥鱼表情工坊"
+  short_description: "用蓝发鲸鱼女仆的系列原画，创作同一角色的新动作和中文聊天表情包"
+  default_prompt: "用 $blue-fat-fish 画一张「在写了」，她趴在键盘上睡着了，手指还在偷偷敲字。"

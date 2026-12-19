@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="studio.css"><title>工坊排版检查</title></head>
+<body style="display:flex;align-items:start;gap:8px"><iframe style="border:0;width:390px;height:844px;flex-shrink:0" src="./index.html"></iframe>
+<div style="display:grid;grid-template-columns:repeat(4,225px);background:#8e9ab0;gap:3px;" id="cases"></div>
+<script type="module">
+import {canvas,render,poses,png,referenceCard} from './paint.js';
+const holder=document.querySelector('#cases');
+const all=[];
+for(let p of [...poses,...poses.slice(4,10)]){
+ const c=canvas(1254); const i=all.length;
+ const opts={id:p.id,text:i>=10?'':p.lines[0],style:['navy','navy','red','navy','outline','navy','navy','bubble','outline','navy'][i]||'navy',pos:p.pos||'top',curve:46,font:'Round',size:100};
+ holder.append(c);all.push((async()=>{await render(c,opts);const blob=await png(c);const decoded=await createImageBitmap(blob);if(decoded.width!==1254||decoded.height!==1254||blob.type!=='image/png')throw Error('png');const ctx=c.getContext('2d');const a=ctx.getImageData(0,0,1254,1254).data;
+ const hits=(i)=>a[i*4+3]>120;let edges=0;for(let i=0;i<1254;i++){if(hits(i)||hits(1254*i)||hits(1254*i+1253)||hits(1254*1253+i))edges++}if(edges)throw Error(p.id+' edge '+edges);decoded.close();return true})());
+}
+const results=await Promise.allSettled(all);const fail=results.filter(r=>r.status==='rejected').map(r=>r.reason.message);
+document.title='PNG '+(results.length-fail.length)+'/'+results.length+' '+fail.join(',');const b=document.createElement('p');b.textContent=document.title;holder.append(b);
+</script></body></html>

@@ -161,7 +161,10 @@ export async function audit(
   assert.ok(refs.images.length <= 3);
   assert.deepEqual(
     artworkNames(addon),
-    refs.images.map((r: { file: string }) => "blue-fat-fish/" + r.file).sort(),
+    [
+      ...refs.images.map((r: { file: string }) => "blue-fat-fish/" + r.file),
+      ...skillSources.filter((f) => f.endsWith(".webp")).map((f) => "blue-fat-fish/" + f),
+    ].sort(),
   );
   if (!count) assert.equal(refs.images.length, 0);
   assert.doesNotMatch(

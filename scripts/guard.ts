@@ -7,6 +7,12 @@ import { pathOf, read } from "./files.ts";
 
 const approved = loadCatalog(pathOf("artwork"), "public");
 const pictures = new Set(approved.map((x) => "artwork/drawings/" + x.item.file));
+const workshop = JSON.parse(read("workshop/approved.json")) as Record<string, string>;
+for (const [name, digest] of Object.entries(workshop)) {
+  assert.equal(sha256(readFileSync(pathOf(name))), digest, name);
+  pictures.add(name);
+}
+execFileSync(process.execPath, [pathOf("workshop/verify.mjs")], { stdio: "inherit" });
 const relativeFiles = execFileSync("git", ["ls-files", "-z"], { cwd: project, encoding: "utf8" })
   .split("\0")
   .filter(Boolean);

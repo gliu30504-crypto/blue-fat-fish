@@ -32,3 +32,12 @@ Thumbs.db
 .idea/
 .vscode/
 .envrc
+
+# Seven approved references tracked by the workshop manifest.
+!/.agents/skills/blue-fat-fish/assets/just_eat_rice.webp
+!/.agents/skills/blue-fat-fish/assets/more_tokens_please.webp
+!/.agents/skills/blue-fat-fish/assets/glm_price_trick.webp
+!/.agents/skills/blue-fat-fish/assets/cry_first.webp
+!/.agents/skills/blue-fat-fish/assets/cosmic_taunt_smug.webp
+!/.agents/skills/blue-fat-fish/assets/roadside_whale.webp
+!/.agents/skills/blue-fat-fish/assets/whale_van_squad.webp

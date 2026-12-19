@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f9ff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'">
+<title>大肥鱼工坊 · 蓝色大肥鱼表情包</title>
+<link rel="icon" href="thumb/hoard.webp">
+<link rel="preload" href="fonts/BffRound.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hoard.webp" as="image">
+<link rel="stylesheet" href="studio.css">
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+ <a class="logo" href="#make" aria-label="大肥鱼工坊首页"><img src="thumb/hoard.webp" alt="">大肥鱼工坊<svg viewBox="0 0 28 32" width="24" aria-hidden="true"><path d="M3 14 Q-2 0 6 2 Q12 4 3 14 M8 17 Q21 -3 24 7 Q25 13 8 17 M10 22 Q28 18 24 26 Q21 31 10 22" fill="#439bfa"/></svg></a>
+ <nav><a href="#make"><i data-i="pen"></i>做表情</a><a href="#draw"><i data-i="magic"></i>画新动作</a><a href="#gallery"><i data-i="grid"></i>表情库</a></nav>
+ <a class="faves" href="#favorites"><i data-i="heart"></i>我的收藏</a>
+</div></header>
+<main class="shell">
+ <section id="make">
+  <div class="workbench">
+   <div class="stage" id="stage" data-bg="sky">
+    <div class="stageTop">
+     <div class="backdrops" aria-label="切换预览背景"><button data-bg="sky" title="浅蓝底" aria-label="浅蓝底"></button><button data-bg="white" title="白底" aria-label="白底"></button><button data-bg="dark" title="深色底" aria-label="深色底"></button></div>
+     <button id="zoom" class="round" aria-label="放大预览" title="放大预览"><i data-i="zoom"></i></button>
+    </div>
+    <div class="deco leftstar" aria-hidden="true"></div><div class="deco rightstar" aria-hidden="true"></div>
+    <div class="ring first"></div><div class="ring second"></div><div class="ring third"></div>
+    <canvas width="1254" height="1254" id="art" aria-label="透明表情预览"></canvas>
+    <div class="stageFoot"><button class="plain" id="small"><i data-i="chat"></i><span>聊天预览</span></button><button id="saveDesign" class="plain"><i data-i="heart"></i><span>收藏</span></button></div>
+   </div>
+   <div class="settings">
+    <div class="row"><h2>选个动作</h2><button class="link" id="addArt"><i data-i="upload"></i>导入底图</button><input type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden></div>
+    <div class="poses" id="poses"></div>
+    <div class="row"><h2><label for="caption">配句台词</label></h2><button id="shuffle" class="link"><i data-i="shuffle"></i>换一句</button></div>
+    <div class="inputbox"><textarea id="caption" rows="2" maxlength="32" placeholder="输入台词，留空可导出无字版"></textarea><button id="clear" title="清空台词" aria-label="清空台词"><i data-i="x"></i></button></div>
+    <div class="row styleTop"><h2>文字样式</h2><button class="link" id="tune" aria-expanded="false"><i data-i="adjust"></i>微调</button></div>
+    <div class="styles" id="styles"><button data-style="navy">经典蓝</button><button data-style="outline">漫画白</button><button data-style="red">暴走红</button><button data-style="bubble">气泡字</button></div>
+    <div id="advanced" hidden>
+     <div class="row"><span>位置</span><div class="switch"><button data-pos="top">上方</button><button data-pos="bottom">下方</button></div><span>字体</span><select id="font"><option value="Round">圆体</option><option value="Happy">手写</option></select></div>
+     <label>弧度<input type="range" min="0" max="92" value="46" id="curve"></label><label>字号<input type="range" min="55" max="115" value="100" id="size"></label>
+    </div>
+    <div class="buttons"><button class="primary" id="download"><i data-i="down"></i>下载透明 PNG</button><select id="resolution" aria-label="导出尺寸"><option value="1254">1254 px</option><option value="1024">1024 px</option><option value="512">512 px</option><option value="240">240 px</option></select><button class="round" id="share" aria-label="分享或复制表情" title="分享或复制表情"><i data-i="share"></i></button></div>
+   </div>
+  </div>
+  <div class="row shelfTitle"><h2>表情精选</h2><a class="link" href="#gallery">查看全部<i data-i="chevron"></i></a></div>
+  <div class="shelf" id="featured"></div>
+ </section>
+ <section id="draw" hidden>
+  <div class="workbench">
+   <div class="stage drawPreview"><div class="deco leftstar"></div><img id="example" src="img/bite.webp" alt="新画的表情，就吃了一点点"><p>原图生图示例 · 就吃了一点点</p></div>
+   <div class="settings drawOpts">
+    <h1>画一个新动作</h1>
+    <p>把角色原画和你的想法放在同一张图里，发给 ChatGPT 画成一张新表情。</p>
+    <div class="row"><h2>参考原画</h2><button class="link" id="swapRef">换一张</button></div>
+    <div id="refs"></div>
+    <div class="row"><h2><label for="action">她在干什么？</label></h2><button class="link" id="ideas"><i data-i="shuffle"></i>换个梗</button></div>
+    <textarea id="action" rows="3" maxlength="140" placeholder="例如，抱着一筐作业偷偷倒进海里"></textarea>
+    <div class="row"><h2><label for="line">台词</label></h2><span class="hint">留空就画无字版</span></div>
+    <input id="line" maxlength="32" placeholder="台词要写什么？">
+    <button class="primary" id="toChat"><i data-i="magic"></i>用 ChatGPT 画</button>
+    <button class="link center" id="getSheet">保存带原画的参考单</button>
+   </div>
+  </div>
+  <div class="row shelfTitle"><h2>新画的动作</h2><span class="hint">点一张就能配台词</span></div>
+  <div class="shelf newposes" id="newposes"></div>
+ </section>
+ <section id="gallery" hidden>
+   <div class="row galleryTop"><h1>表情库</h1><label class="search"><i data-i="search"></i><input type="search" id="search" placeholder="搜台词或心情" aria-label="搜索表情"></label></div>
+   <div class="tags" id="tags"></div>
+   <div class="grid" id="collection"></div>
+ </section>
+ <section id="favorites" hidden><div class="row galleryTop"><h1>我的收藏</h1><span class="hint">仅保存在此浏览器</span></div><div class="grid" id="saved"></div></section>
+ <footer><span>蓝色大肥鱼表情工坊</span><div><a href="https://github.com/gliu30504-crypto/blue-fat-fish/tree/main/originals" target="_blank" rel="noopener noreferrer">PNG 原图</a><a href="./offline.html">旧版工具</a><a href="./blue-fat-fish-skill.zip" download>下载 Skill</a><button class="plain" id="about">关于工坊</button></div></footer>
+</main>
+<dialog id="pop"><div class="row"><h2 id="popTitle"></h2><button id="close" class="round" aria-label="关闭"><i data-i="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
