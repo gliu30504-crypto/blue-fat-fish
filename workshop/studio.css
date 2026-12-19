@@ -47,7 +47,7 @@ main.shell{padding-top:30px}
 .backdrops [aria-pressed=true]{outline:2px solid #4387fc;outline-offset:2px}
 .stageFoot button:hover,.round:hover{background:#f4f8ff;color:var(--blue)}
 #art{width:min(82%,470px);aspect-ratio:1;margin:62px auto 65px;filter:drop-shadow(0px 6px 1px rgba(29,68,133,.12))}
-.stage.small #art{width:96px;margin:0;filter:none}
+.stage.small #art{width:96px;min-width:0;margin:0;filter:none}
 .stage.small:before{content:"";width:132px;height:126px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:16px;background:white;box-shadow:0 6px 24px #2538730f}
 .stage.small{min-height:350px}
 .deco,.ring{position:absolute;pointer-events:none;z-index:-1}
