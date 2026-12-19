@@ -194,6 +194,7 @@ html:lang(en) .drawPreview p{text-align:center}
  html:lang(en) #advanced select{justify-self:start}
 }
 @media(max-width:390px){
+ html:lang(en) #refs button{padding-inline:3px;font-size:13px}
  .utilities{gap:4px}
  .logo{font-size:18px}
  .logo img{width:34px;height:34px}
@@ -203,5 +204,6 @@ html:lang(en) .drawPreview p{text-align:center}
 }
 @media(max-width:350px),(min-width:741px) and (max-width:900px){
  html:lang(en) #download{font-size:14px;padding-inline:3px}
+ html:lang(en) #resolution{font-size:13px;padding-inline:6px 24px}
  html:lang(en) #download svg{display:none}
 }
