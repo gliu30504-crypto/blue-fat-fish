@@ -53,12 +53,17 @@ for(const p of poses){
   const en=englishPoses[p.id];
   assert.ok(en.label);
   assert.equal(en.lines.length,p.lines.length,p.id);
-  for(const line of en.lines) assert.ok(line.trim() && line.length<=32,line);
+  for(const line of en.lines){
+    assert.ok(line.trim() && line.length<=32,line);
+    assert.equal(splitLines(line).join(' '),line);
+  }
   assert.ok(p.lines.length>=3);
   for(const s of p.lines) assert.equal(splitLines(s).join(''),s);
 }
 assert.deepEqual(splitLines('在写了\n真的在写了'),['在写了','真的在写了']);
 assert.deepEqual(splitLines('  '),[]);
+assert.deepEqual(splitLines('Desk duty\nagain!'),['Desk duty','again!']);
+assert.equal(splitLines('I really did finish that').join(' '),'I really did finish that');
 for(const file of ['index.html','studio.js','language.js','catalog.js','paint.js','studio.css','check.html']){
   const source=read('workshop/'+file).toString();
   assert.doesNotMatch(source,/drive\.google\.com|chatgpt\.site|@gmail\.|OPENAI_API_KEY|\/workspace\/|libfile_|data:application\/zip/i);

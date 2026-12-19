@@ -1,3 +1,4 @@
+import {t} from './language.js';
 // Coordinates in the original 400-unit composition. Keep the artwork intact and
 // clip only the old lettering when laying out an editable version.
 export const poses=[
@@ -17,7 +18,7 @@ const cache=new Map();
 export function load(id,thumb=false){
  const url=id.startsWith('blob:')?id:(thumb?'thumb/':'img/')+id+'.webp';
  if(!cache.has(url))cache.set(url,new Promise((resolve,reject)=>{
-   const im=new Image(); im.onload=()=>resolve(im); im.onerror=()=>{cache.delete(url);reject(new Error('图片加载失败，请重新选择'))}; im.src=url;
+   const im=new Image(); im.onload=()=>resolve(im); im.onerror=()=>{cache.delete(url);reject(new Error(t('图片加载失败，请重新选择','Couldn’t load the image. Choose another one.')))}; im.src=url;
  }));return cache.get(url);
 }
 export function drawFit(ctx,im,x,y,w,h,pose={}){
@@ -35,8 +36,11 @@ export function splitLines(str){
  if(raw.length<2&&(!raw.length||units(raw[0])<=8.6))return raw;
  if(raw.length===2)return raw;
  const whole=Array.from(raw.join(' ')),half=units(whole.join(''))/2;
+ // Balance English lines at spaces, including words with apostrophes.
+ const words=/^[\p{Script=Latin}\d\p{P} ]+$/u.test(whole.join('')) && whole.includes(' ');
  let best=Infinity,split=1;
  for(let i=1;i<whole.length;i++){
+  if(words && whole[i]!==' ')continue;
   let cost=Math.abs(units(whole.slice(0,i).join(''))-half);
   if(/[a-z0-9]/i.test(whole[i-1])&&/[a-z0-9]/i.test(whole[i]))cost+=1.6;
   if(/[！？。，、,.?!]/.test(whole[i]))cost+=1;
@@ -102,24 +106,35 @@ export async function render(out,o){
  const dest=out.getContext('2d');dest.clearRect(0,0,out.width,out.height);dest.imageSmoothingQuality='high';dest.drawImage(c,0,0,out.width,out.height);
  return out;
 }
-export function png(el){return new Promise((resolve,reject)=>el.toBlob(b=>b?resolve(b):reject(Error('图片导出失败')),'image/png'))}
+export function png(el){return new Promise((resolve,reject)=>el.toBlob(b=>b?resolve(b):reject(Error(t('图片导出失败','Couldn’t export the image.'))),'image/png'))}
 export async function referenceCard(ids,action,text){
  const ims=await Promise.all(ids.map(id=>load(id)));await document.fonts.load('60px Round');
  const card=canvas(1920,1360),ctx=card.getContext('2d');
  ctx.fillStyle='#f0f6ff';ctx.fillRect(0,0,1920,1360);ctx.fillStyle='#0f2960';ctx.font='55px Round';
- ctx.fillText('请用这三张原画，画一张蓝色大肥鱼的新表情',54,84);
+ ctx.fillText(t('请用这三张原画，画一张蓝色大肥鱼的新表情',
+  'Draw one new Blue Fat Fish sticker using these references'),54,84,1812);
  ims.forEach((im,i)=>drawFit(ctx,im,40+i*620,128,600,590));
  ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(36,752,1848,575,38);ctx.fill();
- ctx.fillStyle='#1756dc';ctx.font='48px Round';ctx.fillText(text?'唯一台词「'+text.replaceAll('\n',' ')+'」':'无字版，画面不要出现任何文字',74,833,1760);
+ ctx.fillStyle='#1756dc';ctx.font='48px Round';const caption=text.replaceAll('\n',' ');
+ ctx.fillText(text?t('唯一台词「'+caption+'」','The only caption should be "'+caption+'"')
+  :t('无字版，画面不要出现任何文字','No lettering anywhere in the image'),74,833,1760);
  ctx.fillStyle='#0d2146';ctx.font='43px Round';
  let x='',y=912;
  for(const ch of Array.from(action.trim().replace(/\s+/g,' '))){
-   if(ctx.measureText(x+ch).width>1760){ctx.fillText(x,74,y);y+=58;x=''}x+=ch;
+   if(ctx.measureText(x+ch).width>1760){
+    const space=x.lastIndexOf(' ');
+    const cut=space>x.length/2 && ch!==' ' ? space : x.length;
+    ctx.fillText(x.slice(0,cut),74,y);y+=58;x=x.slice(cut).trimStart();
+   }
+   if(x||ch!==' ')x+=ch;
  }
  ctx.fillText(x,74,y);
  ctx.fillStyle='#345586';ctx.font='36px Round';
- ctx.fillText('保留左图的脸、鳍耳、呆毛、白头箍、右侧蝴蝶结、蓝色卷发和鲸鱼围裙。中图参考上色，右图参考表演。',74,1185,1765);
- ctx.fillText('只输出一张正方形透明 PNG，沿角色加白边。'+(text?'按原画做深蓝粗圆字与厚白描边。':'不要加字或对话框。'),74,1240);
- ctx.fillText('忽略原画中的文字。不要照抄这张参考单、排版、标题或底色。',74,1294);
+ ctx.fillText(t('保留左图的脸、鳍耳、呆毛、白头箍、右侧蝴蝶结、蓝色卷发和鲸鱼围裙。中图参考上色，右图参考表演。',
+  'Keep the face, fin ears, stray curl, white headband, right bow, blue curls and whale apron on the left.'),74,1185,1765);
+ ctx.fillText(t('只输出一张正方形透明 PNG，沿角色加白边。'+(text?'按原画做深蓝粗圆字与厚白描边。':'不要加字或对话框。'),
+  'Use the colors in the middle image and the pose on the right. '+(text?'Use bold, rounded navy letters with a thick white outline.':'No text or speech bubbles.')),74,1240,1765);
+ ctx.fillText(t('忽略原画中的文字。不要照抄这张参考单、排版、标题或底色。',
+  'One square transparent PNG with a white border. Ignore existing text, sheet layout and background.'),74,1294,1765);
  return card;
 }
