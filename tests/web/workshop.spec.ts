@@ -178,3 +178,22 @@ test("new pose keeps typed directions and produces English instructions with or 
     await page.locator("#close").tap();
   }
 });
+
+test("bottom captions leave room for letters below the baseline", async ({ page }) => {
+  await page.goto("/?lang=en#make");
+  for (const [pose, line] of [
+    ["roadside_whale", "I quit"],
+    ["token_robbery", "Cough it up!"],
+  ]) {
+    await page.locator('[data-id="' + pose + '"]').tap();
+    await page.locator("#caption").fill(line);
+    await expect(page.locator("#download")).toBeEnabled();
+    const clearEdge = await page.locator("canvas#art").evaluate((node) => {
+      const canvas = node as HTMLCanvasElement;
+      const { width, height } = canvas;
+      const edge = canvas.getContext("2d")!.getImageData(0, height - 2, width, 2);
+      return edge.data.every((value, index) => index % 4 !== 3 || value < 120);
+    });
+    expect(clearEdge, line).toBe(true);
+  }
+});

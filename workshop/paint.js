@@ -31,13 +31,14 @@ export function drawFit(ctx,im,x,y,w,h,pose={}){
  ctx.imageSmoothingQuality='high';ctx.drawImage(im,0,0,400,400*ih/iw);ctx.restore();
 }
 const units=s=>Array.from(s).reduce((n,c)=>n+(/[\x00-\x7F]/.test(c)?.6:1),0);
+const latinLine=/^[\p{Script=Latin}\d\p{P} ]+$/u;
 export function splitLines(str){
  const raw=str.trim().split(/\n+/).map(s=>s.trim()).filter(Boolean);
  if(raw.length<2&&(!raw.length||units(raw[0])<=8.6))return raw;
  if(raw.length===2)return raw;
  const whole=Array.from(raw.join(' ')),half=units(whole.join(''))/2;
  // Balance English lines at spaces, including words with apostrophes.
- const words=/^[\p{Script=Latin}\d\p{P} ]+$/u.test(whole.join('')) && whole.includes(' ');
+ const words=latinLine.test(whole.join('')) && whole.includes(' ');
  let best=Infinity,split=1;
  for(let i=1;i<whole.length;i++){
   if(words && whole[i]!==' ')continue;
@@ -57,7 +58,9 @@ function typography(ctx,lines,o){
  const scale=o.size/100;
  const fs=Math.floor(Math.min((count>1?130:195)*scale,(bubble?990:1120)/Math.max(...widths)*Math.min(1,scale)));
  const bend=bubble||count>1?0:Math.min(o.curve,fs*.44);
- const height=Math.ceil(count*fs*1.08+bend+(bubble?85:34));
+ // Allow for descenders and the lower colored stroke in Latin captions.
+ const extra=lines.some(line=>latinLine.test(line))?fs*.1:0;
+ const height=Math.ceil(count*fs*1.08+bend+(bubble?85:34)+extra);
  const top=bottom?1254-height-18:24;
  if(bubble){
   const bw=Math.min(1200,Math.max(520,Math.max(...widths)*fs+144)),bx=627-bw/2;
@@ -73,7 +76,7 @@ function typography(ctx,lines,o){
   const letters=Array.from(line);const span=widths[j]*fs;
   let cursor=(1254-span)/2;
   const center=top+(height-bend)/2+(j-(count-1)/2)*fs*1.07;
-  const m=ctx.measureText('鱼');const base=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+  const m=ctx.measureText(latinLine.test(line)?line:'鱼');const base=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
   for(const ch of letters){
    const w=ctx.measureText(ch).width,x=cursor+w/2,t=(x-627)/Math.max(span/2,1);
    const y=center+bend*(bottom?1-t*t:t*t);
