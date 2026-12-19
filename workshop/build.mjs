@@ -34,7 +34,7 @@ function makeZip(){
   end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
   return Buffer.concat([...local,directory,end]);
 }
-const inputs=['index.html','studio.css','studio.js','paint.js','catalog.js','fonts/BffRound.woff2','fonts/OFL.txt','fonts/Round-OFL.txt','fonts/ZCOOLKuaiLe-Regular.ttf','fonts/README.md',...Object.keys(approved).filter(k=>k.startsWith('workshop/')).map(k=>k.slice('workshop/'.length))];
+const inputs=['index.html','studio.css','studio.js','language.js','paint.js','catalog.js','fonts/BffRound.woff2','fonts/OFL.txt','fonts/Round-OFL.txt','fonts/ZCOOLKuaiLe-Regular.ttf','fonts/README.md',...Object.keys(approved).filter(k=>k.startsWith('workshop/')).map(k=>k.slice('workshop/'.length))];
 try {
   for(const name of inputs){
     const dest=join(temp,name);mkdirSync(dirname(dest),{recursive:true});
