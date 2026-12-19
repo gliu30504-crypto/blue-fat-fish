@@ -106,6 +106,14 @@ test("editing, chat preview, favorites and transparent PNG downloads on a phone"
   await expect(caption).toHaveValue("Coffee first!\nThen code.");
   await expect(page.locator("#art")).toHaveCSS("width", "96px");
   await expect(page.locator("#art")).toHaveAccessibleName(/Asleep at the keyboard.*Coffee first!/);
+  // Check what reaches the screen. A white backdrop could hide a correctly sized canvas.
+  const preview = await loadImage(await page.locator("#art").screenshot());
+  const chat = createCanvas(96, 96).getContext("2d");
+  chat.drawImage(preview, 0, 0, 96, 96);
+  const screen = chat.getImageData(0, 0, 96, 96).data;
+  let colored = 0;
+  for (let i = 0; i < screen.length; i += 4) if (screen[i] < 200) colored++;
+  expect(colored).toBeGreaterThan(500);
   await expect(page.locator('[data-style="red"]')).toHaveAttribute("aria-pressed", "true");
   await page.locator("#small").tap();
   await page.locator("#zoom").tap();

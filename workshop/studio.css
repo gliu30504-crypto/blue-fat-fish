@@ -48,7 +48,7 @@ main.shell{padding-top:30px}
 .stageFoot button:hover,.round:hover{background:#f4f8ff;color:var(--blue)}
 #art{width:min(82%,470px);aspect-ratio:1;margin:62px auto 65px;filter:drop-shadow(0px 6px 1px rgba(29,68,133,.12))}
 .stage.small #art{width:96px;min-width:0;margin:0;filter:none}
-.stage.small:before{content:"";width:132px;height:126px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:16px;background:white;box-shadow:0 6px 24px #2538730f}
+.stage.small:before{content:"";z-index:-1;width:132px;height:126px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:16px;background:white;box-shadow:0 6px 24px #2538730f}
 .stage.small{min-height:350px}
 .deco,.ring{position:absolute;pointer-events:none;z-index:-1}
 .deco{width:9%;aspect-ratio:1;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg viewBox='0 0 52 58' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke-linejoin='round' stroke-width='2.8'%3E%3Cpath d='M21 8 Q24 31 40 32 Q24 35 22 55 Q18 35 3 33 Q19 30 21 8Z' fill='%23ffdb6c' stroke='%23efb537'/%3E%3Cpath d='M43 1 Q44 10 51 10 Q44 12 43 20 Q42 12 35 10 Q42 9 43 1Z' fill='white' stroke='%239cc8ff'/%3E%3C/g%3E%3C/svg%3E")}
