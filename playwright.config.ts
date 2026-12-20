@@ -18,7 +18,11 @@ const locations: Partial<Record<(typeof engines)[number], string | undefined>> =
 const baseURL = "http://127.0.0.1:" + port;
 export default defineConfig({
   testDir: "./tests/web",
-  testIgnore: populated ? "**/public.spec.ts" : "**/review.spec.ts",
+  testIgnore: review
+    ? ["**/public.spec.ts", "**/workshop.spec.ts"]
+    : populated
+      ? "**/public.spec.ts"
+      : "**/review.spec.ts",
   timeout: 65000,
   expect: { timeout: 12000 },
   forbidOnly: true,
@@ -36,9 +40,20 @@ export default defineConfig({
     const executablePath = locations[name];
     return { name, use: { browserName: name, launchOptions: executablePath ? { executablePath } : {} } };
   }),
-  webServer: {
-    command: "node scripts/preview.ts --port " + port + (review ? " --review" : ""),
-    url: baseURL,
-    reuseExistingServer: false,
-  },
+  webServer: [
+    {
+      command: "node scripts/preview.ts --port " + port + (review ? " --review" : ""),
+      url: baseURL,
+      reuseExistingServer: false,
+    },
+    ...(review
+      ? []
+      : [
+          {
+            command: "npm run build && node workshop/preview.mjs --port 4177",
+            url: "http://127.0.0.1:4177",
+            reuseExistingServer: false,
+          },
+        ]),
+  ],
 });
